@@ -3,6 +3,22 @@
 ## Overview
 A Next.js application for processing and transforming strings.
 
+## Getting Started
+
+### 1. Fork This Repository
+1. Click the "Fork" button at the top right of this repository
+2. Your fork will be created as a private repository in your GitHub account
+3. Clone your forked repository to your local machine
+
+### 2. Complete the Assignment
+Follow the instructions in the "Your Task" section below to complete the assignment.
+
+### 3. Submit Your Work
+Once you've completed the assignment:
+1. Commit and push your changes to your forked repository
+2. Create a Pull Request from your fork back to the original repository
+3. Add a description of your changes and any notes you'd like to share about your implementation
+
 ## Setup Instructions
 
 1. Install dependencies:
