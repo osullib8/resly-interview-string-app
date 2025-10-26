@@ -1,9 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import log from './logger';
+import { ProcessedString } from './app/api/types/ProcessedString';
 
 // Service for handling string operations
 export class svc {
+  private static sortString = (str: string, regex: RegExp): string => {
+    return str.replace(regex, '').split('').sort().join('')
+  }
   
   // TODO: Implement this function
   // This function should:
@@ -13,49 +17,51 @@ export class svc {
   // Example: "c B a" should return "acB"
   public static doTheStringThing(input: string): string {
     // CANDIDATE: Implement this function
-    return '';
+    const lowerCaseCharacters = svc.sortString(input, /[^a-z]/g);
+    const upperCaseCharacters = svc.sortString(input, /[^A-Z]/g);
+
+    return lowerCaseCharacters + upperCaseCharacters;
   }
 
   // Save to database
-  public static savedata(orig: string, res: string) {
-    console.log('Saving to database...');
-    var dbPath = path.join(process.cwd(), 'database.txt');
+  public static saveData(orig: string, res: string) {
+    const dbPath = path.join(process.cwd(), 'database.txt');
     
-    const data = [];
+    let data: ProcessedString[] = [];
+
     try {
-      var fileContent = fs.readFileSync(dbPath, 'utf-8');
-      console.log('Read file');
+      const fileContent = fs.readFileSync(dbPath, 'utf-8');
+
       data = JSON.parse(fileContent);
     } catch (e) {
-      log.info('Error reading database or empty database');
+      log.error('Error reading database or empty database');
     }
 
-    var newEntry = {
+    data.push({
       timestamp: new Date().toISOString(),
       input: orig,
       output: res,
       id: Date.now()
-    };
-
-    console.log('Adding new entry', newEntry);
-    data.push(newEntry);
+    });
 
     fs.writeFileSync(dbPath, JSON.stringify(data));
+  
     log.info('Data saved successfully');
   }
 
   // Get all records
-  public static getall() {
-    console.log('Getting all records');
-    var dbPath = path.join(process.cwd(), 'database.txt');
+  public static getAll(): ProcessedString[] {
+    const dbPath = path.join(process.cwd(), 'database.txt');
     
     try {
-      var fileContent = fs.readFileSync(dbPath, 'utf-8');
-      var data = JSON.parse(fileContent);
+      const fileContent = fs.readFileSync(dbPath, 'utf-8');
+      const data = JSON.parse(fileContent);
+
       log.info('Retrieved ' + data.length + ' records');
+
       return data;
     } catch (e) {
-      console.log('Error or no data');
+      log.error('Error reading data:', e);
       return [];
     }
   }

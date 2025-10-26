@@ -1,31 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { svc } from '../../../service';
 import log from '../../../logger';
+import { GetResponse } from '../types/GetResponse';
+import { PostResponse } from '../types/PostResponse';
+
+// Notes for here:
+// Could create generic response and pass a generic type 
+// request type would be nice
 
 // Handle POST request
-export async function POST(request: NextRequest) {
-  console.log('POST request received');
-  
+export async function POST(request: NextRequest): Promise<NextResponse<PostResponse>>{
   try {
-    var body = await request.json();
-    console.log('Request body:', body);
-    
-    var inputStr = body.str;
+    const inputStr = (await request.json()).str as string;
     
     if (!inputStr) {
-      console.log('No input provided');
       return NextResponse.json({ success: false, error: 'No input' }, { status: 400 });
     }
 
     log.info('Processing string: ' + inputStr);
     
     // Call the service method (which is empty and needs to be implemented)
-    var result = svc.doTheStringThing(inputStr);
-    
-    console.log('Result:', result);
+    const result = svc.doTheStringThing(inputStr);
     
     // Save to database
-    svc.savedata(inputStr, result);
+    svc.saveData(inputStr, result);
     
     log.info('Processing complete');
     
@@ -36,18 +34,16 @@ export async function POST(request: NextRequest) {
     });
     
   } catch (e) {
-    console.log('Error in POST:', e);
     log.error('Error processing request: ' + e);
     return NextResponse.json({ success: false, error: 'Server error' }, { status: 500 });
   }
 }
 
 // Handle GET request - return history
-export async function GET(request: NextRequest) {
-  console.log('GET request received');
-  
+export async function GET(): Promise<NextResponse<GetResponse>> {
   try {
-    var history = svc.getall();
+    const history = svc.getAll();
+
     log.info('Returning history');
     
     return NextResponse.json({ 
@@ -56,7 +52,7 @@ export async function GET(request: NextRequest) {
     });
     
   } catch (e) {
-    console.log('Error in GET:', e);
+    log.error('Error processing request: ' + e);
     return NextResponse.json({ success: false, error: 'Server error' }, { status: 500 });
   }
 }
