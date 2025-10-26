@@ -1,20 +1,25 @@
 # Interview Project - String Processor
 
 ## Overview
+
 A Next.js application for processing and transforming strings.
 
 ## Getting Started
 
 ### 1. Fork This Repository
+
 1. Click the "Fork" button at the top right of this repository
 2. Your fork will be created as a private repository in your GitHub account
 3. Clone your forked repository to your local machine
 
 ### 2. Complete the Assignment
+
 Follow the instructions in the "Your Task" section below to complete the assignment.
 
 ### 3. Submit Your Work
+
 Once you've completed the assignment:
+
 1. Commit and push your changes to your forked repository
 2. Create a Pull Request from your fork back to the original repository
 3. Add a description of your changes and any notes you'd like to share about your implementation
@@ -22,11 +27,13 @@ Once you've completed the assignment:
 ## Setup Instructions
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
 
 2. Run the development server:
+
 ```bash
 npm run dev
 ```
@@ -36,9 +43,11 @@ npm run dev
 ## Your Task
 
 ### Implement the Core Function
+
 The main task is to implement the `doTheStringThing` function in `service.ts`.
 
 **Requirements:**
+
 1. Remove ALL whitespaces from the input string
 2. Remove ALL special characters and numbers
 3. Sort the remaining alphabetic characters with these rules:
@@ -48,17 +57,19 @@ The main task is to implement the `doTheStringThing` function in `service.ts`.
 
 **Expected Output Examples:**
 
-| Input | Output |
-|-------|--------|
-| `"c B a"` | `"acB"` |
-| `"hello WORLD"` | `"ehlloDLORW"` |
-| `"  test  "` | `"estt"` |
-| `"Z a B c"` | `"acBZ"` |
-| `"321 abc XYZ"` | `"abcXYZ"` |
+| Input                 | Output         |
+| --------------------- | -------------- |
+| `"c B a"`             | `"acB"`        |
+| `"hello WORLD"`       | `"ehlloDLORW"` |
+| `"  test  "`          | `"estt"`       |
+| `"Z a B c"`           | `"acBZ"`       |
+| `"321 abc XYZ"`       | `"abcXYZ"`     |
 | `"hello123 WORLD!!!"` | `"ehlloDLORW"` |
 
 ### Code Quality & Styling
+
 After implementing the function, review the codebase and improve it as you see fit. You are free to:
+
 - Refactor any code
 - Reorganize components
 - Change the UI/styling however you want
@@ -78,4 +89,3 @@ After implementing the function, review the codebase and improve it as you see f
 - `service.ts` - Service layer
 - `logger.ts` - Logger configuration
 - `database.txt` - Data storage
-

@@ -1,14 +1,14 @@
-import fs from 'fs';
-import path from 'path';
-import log from './logger';
-import { ProcessedString } from './app/api/types/ProcessedString';
+import fs from "fs";
+import path from "path";
+import log from "./logger";
+import { ProcessedString } from "./app/api/types/ProcessedString";
 
 // Service for handling string operations
 export class svc {
   private static sortString = (str: string, regex: RegExp): string => {
-    return str.replace(regex, '').split('').sort().join('')
-  }
-  
+    return str.replace(regex, "").split("").sort().join("");
+  };
+
   // TODO: Implement this function
   // This function should:
   // 1. Remove all whitespaces (between characters and at the end)
@@ -25,45 +25,44 @@ export class svc {
 
   // Save to database
   public static saveData(orig: string, res: string) {
-    const dbPath = path.join(process.cwd(), 'database.txt');
-    
+    const dbPath = path.join(process.cwd(), "database.txt");
+
     let data: ProcessedString[] = [];
 
     try {
-      const fileContent = fs.readFileSync(dbPath, 'utf-8');
+      const fileContent = fs.readFileSync(dbPath, "utf-8");
 
       data = JSON.parse(fileContent);
     } catch (e) {
-      log.error('Error reading database or empty database');
+      log.error("Error reading database or empty database");
     }
 
     data.push({
       timestamp: new Date().toISOString(),
       input: orig,
       output: res,
-      id: Date.now()
+      id: Date.now(),
     });
 
     fs.writeFileSync(dbPath, JSON.stringify(data));
-  
-    log.info('Data saved successfully');
+
+    log.info("Data saved successfully");
   }
 
   // Get all records
   public static getAll(): ProcessedString[] {
-    const dbPath = path.join(process.cwd(), 'database.txt');
-    
+    const dbPath = path.join(process.cwd(), "database.txt");
+
     try {
-      const fileContent = fs.readFileSync(dbPath, 'utf-8');
+      const fileContent = fs.readFileSync(dbPath, "utf-8");
       const data = JSON.parse(fileContent);
 
-      log.info('Retrieved ' + data.length + ' records');
+      log.info("Retrieved " + data.length + " records");
 
       return data;
     } catch (e) {
-      log.error('Error reading data:', e);
+      log.error("Error reading data:", e);
       return [];
     }
   }
 }
-

@@ -1,8 +1,8 @@
-import winston from 'winston';
+import winston from "winston";
 
 // Some logger configuration
 var log = winston.createLogger({
-  level: 'info',
+  level: "info",
   format: winston.format.json(),
   transports: [
     new winston.transports.Console({
@@ -12,4 +12,3 @@ var log = winston.createLogger({
 });
 
 export default log;
-

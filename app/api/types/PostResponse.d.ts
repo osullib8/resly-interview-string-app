@@ -3,4 +3,4 @@ export type PostResponse = {
   result?: string;
   original?: string;
   error?: string;
-}
+};

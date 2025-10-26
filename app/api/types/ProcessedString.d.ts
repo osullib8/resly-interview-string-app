@@ -3,4 +3,4 @@ export type ProcessedString = {
   input: string;
   output: string;
   id: number;
-}
+};
