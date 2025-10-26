@@ -1,0 +1,24 @@
+.historyTitle {
+  margin-bottom: 10px;
+}
+
+.historyItem {
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+.parent > :first-child {
+  font-size: 15px;
+  color: #666;
+}
+
+.historyItem > *:not(:first-child) {
+  margin-top: 5px;
+}
+
+.historyError {
+  text-align: center;
+  color: red;
+}

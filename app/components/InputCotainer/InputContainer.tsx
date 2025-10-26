@@ -1,31 +1,7 @@
+import { PostRequest } from "@/app/api/types/PostRequest";
 import { PostResponse } from "@/app/api/types/PostResponse";
 import { useState } from "react";
-
-var inputStyle = {
-  width: "100%",
-  padding: "10px",
-  fontSize: "16px",
-  border: "1px solid #ccc",
-  borderRadius: "4px",
-  marginBottom: "10px",
-};
-
-var buttonStyle = {
-  padding: "10px 20px",
-  fontSize: "16px",
-  backgroundColor: "#0070f3",
-  color: "white",
-  border: "none",
-  borderRadius: "4px",
-  cursor: "pointer",
-  marginRight: "10px",
-};
-
-var errorStyle = {
-  color: "red",
-  marginTop: "10px",
-  fontSize: "14px",
-};
+import styles from "./InputContainer.module.css";
 
 export default function InputContainer({
   input,
@@ -41,8 +17,11 @@ export default function InputContainer({
   const [errMessage, setErrMessage] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
+  const isSubmitDisabled = loading || !input;
+
   // Handle submit
   const handlesubmit = async () => {
+    setErrMessage("");
     setLoading(true);
 
     try {
@@ -51,7 +30,7 @@ export default function InputContainer({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ str: input }),
+        body: JSON.stringify({ str: input } as PostRequest),
       });
 
       const data = (await response.json()) as PostResponse;
@@ -70,10 +49,7 @@ export default function InputContainer({
 
   return (
     <div style={{ marginTop: "30px" }}>
-      <label
-        style={{ display: "block", marginBottom: "8px", fontWeight: "bold" }}
-        htmlFor="stringInput"
-      >
+      <label className={styles.inputLabel} htmlFor="stringInput">
         Enter your string:
       </label>
       <input
@@ -81,31 +57,39 @@ export default function InputContainer({
         id="stringInput"
         value={input}
         onChange={(e) => {
-          console.log("Input changed:", e.target.value);
+          // I don't need to debounce this as its not casuing re renders
           setInput(e.target.value);
         }}
-        style={inputStyle}
+        className={styles.inputStyle}
         placeholder="Type something here..."
       />
 
       <div>
         <button
           onClick={handlesubmit}
-          style={buttonStyle}
-          disabled={loading || !input}
+          className={styles.buttonStyle}
+          style={
+            isSubmitDisabled
+              ? {
+                  backgroundColor: "red",
+                  cursor: "default",
+                }
+              : {}
+          }
+          disabled={isSubmitDisabled}
         >
           {loading ? "Processing..." : "Submit"}
         </button>
 
         <button
           onClick={loadHist}
-          style={{ ...buttonStyle, backgroundColor: "#666" }}
+          className={styles.buttonStyle}
+          style={{ backgroundColor: "#666" }}
         >
           Load History
         </button>
       </div>
-
-      {errMessage && <div style={errorStyle}>{errMessage}</div>}
+      {errMessage && <div className={styles.errorMessage}>{errMessage}</div>}
     </div>
   );
 }

@@ -3,9 +3,9 @@ import { svc } from "../../../service";
 import log from "../../../logger";
 import { GetResponse } from "../types/GetResponse";
 import { PostResponse } from "../types/PostResponse";
+import { PostRequest } from "../types/PostRequest";
 
 // Notes for here:
-// Could create generic response and pass a generic type
 // request type would be nice
 
 // Handle POST request
@@ -13,7 +13,7 @@ export async function POST(
   request: NextRequest,
 ): Promise<NextResponse<PostResponse>> {
   try {
-    const inputStr = (await request.json()).str as string;
+    const inputStr = ((await request.json()) as PostRequest).str;
 
     if (!inputStr) {
       return NextResponse.json(

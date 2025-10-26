@@ -5,6 +5,7 @@ import InputContainer from "./components/InputCotainer/InputContainer";
 import ResultContainer from "./components/ResultContainer/ResultContainer";
 import HistoryContainer from "./components/historyContainer/HistoryContainer";
 import Footer from "./components/Footer/Footer";
+import "./globals.css";
 
 // Main page component
 export default function Home() {
@@ -36,7 +37,7 @@ export default function Home() {
   };
 
   return (
-    <div style={containerStyle}>
+    <div className="pageContainer">
       <h1>String Processor Application</h1>
 
       {/* Input section - all in one component, not separated */}
